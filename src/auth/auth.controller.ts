@@ -16,8 +16,10 @@ import { UpdateAuthDto } from './dto/update-auth.dto';
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
-  
+
   @HttpCode(HttpStatus.OK)
   @Post('login')
-  login() {}
+  login(@Body() input: { userName: string; password: string }) {
+    return this.authService.authenticate(input);
+  }
 }
